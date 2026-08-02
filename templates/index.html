@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Bem-vindo ao meu portfólio!</h2>
+{% if inicio %}
+    <p>{{ inicio['mensagem'] }}</p>
+{% else %}
+    <p>Nenhuma mensagem inicial cadastrada.</p>
+{% endif %}
+<a href="{{ url_for('edit_inicio') }}" class="btn btn-primary mt-3">Editar Página Inicial</a>
+{% endblock %}

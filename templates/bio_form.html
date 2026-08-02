@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Editar BIO</h2>
+<form method="post">
+    <div class="mb-3">
+        <label class="form-label">Conteúdo da BIO</label>
+        <textarea name="conteudo" class="form-control" rows="10">{{ bio['conteudo'] if bio else '' }}</textarea>
+    </div>
+    <button type="submit" class="btn btn-success">Salvar</button>
+</form>
+{% endblock %}
