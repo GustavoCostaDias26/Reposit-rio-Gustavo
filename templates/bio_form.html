@@ -1,11 +1,15 @@
 {% extends "base.html" %}
+{% set title = "Editar BIO" %}
 {% block content %}
-<h2>Editar BIO</h2>
-<form method="post">
-    <div class="mb-3">
-        <label class="form-label">Conteúdo da BIO</label>
-        <textarea name="conteudo" class="form-control" rows="10">{{ bio['conteudo'] if bio else '' }}</textarea>
-    </div>
-    <button type="submit" class="btn btn-success">Salvar</button>
-</form>
+<section class="section" style="max-width:720px;">
+    <h2 class="section-title">Editar BIO</h2>
+    <form method="post" class="glass-card mt-4">
+        <div class="mb-3">
+            <label class="form-label">Conteúdo da BIO</label>
+            <textarea name="conteudo" class="form-control" rows="10" required>{{ bio['conteudo'] if bio else '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-grad">Salvar</button>
+        <a href="{{ url_for('bio') }}" class="btn btn-outline-light-2 ms-2">Cancelar</a>
+    </form>
+</section>
 {% endblock %}

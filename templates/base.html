@@ -2,68 +2,62 @@
 <html lang="pt-br">
 <head>
     <meta charset="UTF-8">
-    <title>{{ title if title else "Portfólio" }}</title>
-    <!-- Bootstrap Dark Theme -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfólio de {{ perfil.nome }} - {{ perfil.cargo }}">
+    <title>{{ title ~ ' | ' if title else '' }}{{ perfil.nome }} - Portfólio</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Ícones modernos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Seu CSS customizado -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-    <style>
-        body {
-            background-color: #121212;
-            color: #e0e0e0;
-        }
-        .navbar {
-            background-color: #1f1f1f;
-        }
-        .card {
-            background-color: #1e1e1e;
-            border: 1px solid #333;
-        }
-        .btn-primary {
-            background-color: #007bff;
-            border: none;
-        }
-        .btn-success {
-            background-color: #28a745;
-            border: none;
-        }
-        .btn-warning {
-            background-color: #ffc107;
-            border: none;
-        }
-        .btn-danger {
-            background-color: #dc3545;
-            border: none;
-        }
-    </style>
 </head>
 <body>
-    <!-- Navbar -->
-    <nav class="navbar navbar-expand-lg navbar-dark">
-        <div class="container-fluid">
-            <a class="navbar-brand fw-bold" href="/"><i class="fa-solid fa-code"></i> DevPortfolio</a>
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="{{ url_for('home') }}">
+                <i class="fa-solid fa-code text-grad"></i> Gustavo<span class="brand-dot">.dev</span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Menu">
                 <span class="navbar-toggler-icon"></span>
             </button>
             <div class="collapse navbar-collapse" id="navbarNav">
-                <div class="navbar-nav ms-auto">
-                    <a class="nav-link" href="{{ url_for('bio') }}"><i class="fa-solid fa-user"></i> Sobre mim</a>
-                    <a class="nav-link" href="{{ url_for('projetos') }}"><i class="fa-solid fa-diagram-project"></i> Projetos</a>
-                    <a class="nav-link" href="{{ url_for('curriculo') }}"><i class="fa-solid fa-file-lines"></i> Currículo</a>
-                    <a class="nav-link" href="{{ url_for('github') }}"><i class="fa-brands fa-github"></i> GitHub</a>
+                <div class="navbar-nav ms-auto align-items-lg-center">
+                    <a class="nav-link {{ 'active' if request.endpoint == 'home' }}" href="{{ url_for('home') }}">Início</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'bio' }}" href="{{ url_for('bio') }}">Sobre mim</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'projetos' }}" href="{{ url_for('projetos') }}">Projetos</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'curriculo' }}" href="{{ url_for('curriculo') }}">Currículo</a>
+                    <a class="nav-link {{ 'active' if request.endpoint == 'github' }}" href="{{ url_for('github') }}">GitHub</a>
+                    <a class="btn btn-grad btn-sm ms-lg-3 mt-2 mt-lg-0" href="{{ url_for('home') }}#contato">Fale comigo</a>
                 </div>
             </div>
         </div>
     </nav>
 
-    <!-- Conteúdo principal -->
-    <div class="container mt-4">
+    <main class="container">
         {% block content %}{% endblock %}
-    </div>
+    </main>
 
-    <!-- Bootstrap JS -->
+    <footer>
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+            <span>&copy; {{ perfil.nome }} &middot; Feito com Python &amp; Flask
+                {% if admin %}
+                &middot; <form action="{{ url_for('logout') }}" method="post" class="d-inline"><button type="submit" class="btn btn-link p-0 align-baseline text-muted-2">Sair do modo admin</button></form>
+                {% endif %}
+            </span>
+            <span class="social">
+                <a href="{{ perfil.github }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="{{ perfil.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:{{ perfil.email }}" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+            </span>
+        </div>
+    </footer>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Animação de entrada ao rolar a página
+        const io = new IntersectionObserver((entries) => {
+            entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+    </script>
+    {% block scripts %}{% endblock %}
 </body>
 </html>

@@ -1,19 +1,27 @@
 {% extends "base.html" %}
+{% set title = action ~ " projeto" %}
 {% block content %}
-<h2>{{ action }} Projeto</h2>
-<form method="post">
-    <div class="mb-3">
-        <label class="form-label">Título</label>
-        <input type="text" name="titulo" class="form-control" value="{{ projeto['titulo'] if projeto else '' }}">
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Descrição</label>
-        <textarea name="descricao" class="form-control" rows="5">{{ projeto['descricao'] if projeto else '' }}</textarea>
-    </div>
-    <div class="mb-3">
-        <label class="form-label">Tecnologias</label>
-        <input type="text" name="tecnologias" class="form-control" value="{{ projeto['tecnologias'] if projeto else '' }}">
-    </div>
-    <button type="submit" class="btn btn-success">Salvar</button>
-</form>
+<section class="section" style="max-width:720px;">
+    <h2 class="section-title">{{ action }} Projeto</h2>
+    <form method="post" class="glass-card mt-4">
+        <div class="mb-3">
+            <label class="form-label">Título</label>
+            <input type="text" name="titulo" class="form-control" required value="{{ projeto['titulo'] if projeto else '' }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Descrição</label>
+            <textarea name="descricao" class="form-control" rows="5" required>{{ projeto['descricao'] if projeto else '' }}</textarea>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Tecnologias (separadas por vírgula)</label>
+            <input type="text" name="tecnologias" class="form-control" required placeholder="Python, Flask, SQLite" value="{{ projeto['tecnologias'] if projeto else '' }}">
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Link (GitHub ou site online)</label>
+            <input type="url" name="link" class="form-control" placeholder="https://..." value="{{ projeto['link'] if projeto and projeto['link'] else '' }}">
+        </div>
+        <button type="submit" class="btn btn-grad">Salvar</button>
+        <a href="{{ url_for('projetos') }}" class="btn btn-outline-light-2 ms-2">Cancelar</a>
+    </form>
+</section>
 {% endblock %}

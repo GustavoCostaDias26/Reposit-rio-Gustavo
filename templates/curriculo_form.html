@@ -1,11 +1,15 @@
 {% extends "base.html" %}
+{% set title = "Editar currículo" %}
 {% block content %}
-<h2>Editar Currículo</h2>
-<form method="post">
-    <div class="mb-3">
-        <label class="form-label">Conteúdo do Currículo</label>
-        <textarea name="conteudo" class="form-control" rows="10">{{ curriculo['conteudo'] if curriculo else '' }}</textarea>
-    </div>
-    <button type="submit" class="btn btn-success">Salvar</button>
-</form>
+<section class="section" style="max-width:720px;">
+    <h2 class="section-title">Editar Currículo</h2>
+    <form method="post" class="glass-card mt-4">
+        <div class="mb-3">
+            <label class="form-label">Conteúdo do Currículo</label>
+            <textarea name="conteudo" class="form-control" rows="12" required>{{ curriculo['conteudo'] if curriculo else '' }}</textarea>
+        </div>
+        <button type="submit" class="btn btn-grad">Salvar</button>
+        <a href="{{ url_for('curriculo') }}" class="btn btn-outline-light-2 ms-2">Cancelar</a>
+    </form>
+</section>
 {% endblock %}

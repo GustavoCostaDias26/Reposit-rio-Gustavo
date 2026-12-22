@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% set title = "Admin" %}
+{% block content %}
+<section class="section" style="max-width:420px;">
+    <h2 class="section-title">Área do administrador</h2>
+    {% with mensagens = get_flashed_messages() %}
+    {% if mensagens %}<div class="alert alert-danger mt-3">{{ mensagens[0] }}</div>{% endif %}
+    {% endwith %}
+    <form method="post" class="glass-card mt-4">
+        <div class="mb-3">
+            <label class="form-label">Senha</label>
+            <input type="password" name="senha" class="form-control" required autofocus>
+        </div>
+        <button type="submit" class="btn btn-grad">Entrar</button>
+        <a href="{{ url_for('home') }}" class="btn btn-outline-light-2 ms-2">Voltar</a>
+    </form>
+</section>
+{% endblock %}

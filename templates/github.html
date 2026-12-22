@@ -1,11 +1,10 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <title>GitHub</title>
-</head>
-<body>
-    <h2>Meu GitHub</h2>
-    <p>Confira meus repositórios: <a href="https://github.com/seuusuario" target="_blank">Meu GitHub</a></p>
-</body>
-</html>
+{% extends "base.html" %}
+{% set title = "GitHub" %}
+{% block content %}
+<section class="section text-center">
+    <i class="fa-brands fa-github" style="font-size:4rem;"></i>
+    <h2 class="section-title d-inline-block mt-3">Meu GitHub</h2>
+    <p class="section-sub">Confira meu código, estudos e projetos open source.</p>
+    <a href="{{ perfil.github }}" target="_blank" rel="noopener" class="btn btn-grad"><i class="fa-brands fa-github me-2"></i>Acessar repositórios</a>
+</section>
+{% endblock %}

@@ -1,12 +1,38 @@
 {% extends "base.html" %}
+{% set title = "Sobre mim" %}
 {% block content %}
-<h2>Sobre mim</h2>
-{% if bio %}
-    <div class="card p-3">
-        <p>{{ bio['conteudo']|safe }}</p>
+<section class="section">
+    <div class="row g-5 align-items-start">
+        <div class="col-md-4 text-center">
+            <div class="avatar-wrap">
+                {% if tem_foto %}
+                <img class="avatar" src="{{ url_for('static', filename=foto_rel) }}" alt="Foto de {{ perfil.nome }}">
+                {% else %}
+                <div class="avatar-placeholder text-grad">{{ perfil.nome[0] }}</div>
+                {% endif %}
+            </div>
+            <h4 class="mt-4 mb-1">{{ perfil.nome }}</h4>
+            <p class="text-muted-2"><i class="fa-solid fa-location-dot me-1"></i>{{ perfil.localizacao }}</p>
+            <div class="social d-flex gap-2 justify-content-center">
+                <a href="{{ perfil.github }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="{{ perfil.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:{{ perfil.email }}" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="col-md-8">
+            <h2 class="section-title">Sobre mim</h2>
+            <p class="section-sub">{{ perfil.cargo }}</p>
+            {% if bio %}
+            <div class="glass-card rich"><p style="white-space: pre-line;" class="mb-0">{{ bio['conteudo']|safe }}</p></div>
+            {% else %}
+            <div class="empty">Nenhuma BIO cadastrada.</div>
+            {% endif %}
+            <h5 class="mt-4">Tecnologias</h5>
+            <div>{% for s in perfil.skills %}<span class="skill">{{ s }}</span>{% endfor %}</div>
+            {% if admin %}
+            <a href="{{ url_for('edit_bio') }}" class="btn btn-admin mt-4"><i class="fa-solid fa-pen me-1"></i>Editar BIO</a>
+            {% endif %}
+        </div>
     </div>
-{% else %}
-    <p>Nenhuma BIO cadastrada.</p>
-{% endif %}
-<a href="{{ url_for('edit_bio') }}" class="btn btn-primary mt-3">Editar BIO</a>
+</section>
 {% endblock %}

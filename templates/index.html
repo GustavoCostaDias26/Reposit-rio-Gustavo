@@ -1,10 +1,138 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Bem-vindo ao meu portfólio!</h2>
-{% if inicio %}
-    <p>{{ inicio['mensagem'] }}</p>
-{% else %}
-    <p>Nenhuma mensagem inicial cadastrada.</p>
+
+<!-- HERO -->
+<section class="hero">
+    <div class="row align-items-center g-5">
+        <div class="col-md-7 order-2 order-md-1">
+            <div class="badge-status"><span class="pulse"></span> Disponível para novas oportunidades</div>
+            <h1>Olá, eu sou <span class="text-grad">{{ perfil.nome.split()[0] }}</span><br>
+                <span id="typed"></span><span class="typed-cursor">|</span>
+            </h1>
+            <p class="lead mt-3">
+                {% if inicio %}{{ inicio['mensagem'] }}{% else %}Transformo ideias e desafios em soluções tecnológicas inteligentes, combinando desenvolvimento de software, automação de processos e integração de sistemas para gerar eficiência e inovação.{% endif %}
+            </p>
+            <div class="d-flex flex-wrap gap-3 mt-4">
+                <a href="{{ url_for('projetos') }}" class="btn btn-grad"><i class="fa-solid fa-rocket me-2"></i>Ver projetos</a>
+                {% if tem_pdf %}
+                <a href="{{ url_for('static', filename=pdf_rel) }}" download class="btn btn-outline-light-2"><i class="fa-solid fa-download me-2"></i>Baixar currículo</a>
+                {% else %}
+                <a href="{{ url_for('curriculo') }}" class="btn btn-outline-light-2"><i class="fa-solid fa-file-lines me-2"></i>Ver currículo</a>
+                {% endif %}
+            </div>
+            <div class="social mt-4 d-flex gap-2 justify-content-center justify-content-md-start">
+                <a href="{{ perfil.github }}" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="{{ perfil.linkedin }}" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="mailto:{{ perfil.email }}" aria-label="E-mail"><i class="fa-solid fa-envelope"></i></a>
+            </div>
+        </div>
+        <div class="col-md-5 order-1 order-md-2">
+            <div class="avatar-wrap">
+                {% if tem_foto %}
+                <img class="avatar" src="{{ url_for('static', filename=foto_rel) }}" alt="Foto de {{ perfil.nome }}">
+                {% else %}
+                <div class="avatar-placeholder text-grad">{{ perfil.nome[0] }}</div>
+                {% endif %}
+                <span class="float-chip c1"><i class="fa-brands fa-python text-info"></i> Python</span>
+                <span class="float-chip c2"><i class="fa-solid fa-database" style="color:#a78bfa"></i> SQL</span>
+                <span class="float-chip c3"><i class="fa-brands fa-js" style="color:#facc15"></i> JavaScript</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- NÚMEROS -->
+<section class="section pt-0 reveal">
+    <div class="row g-3">
+        <div class="col-6 col-md-3"><div class="stat"><div class="num text-grad">{{ total_projetos }}</div><small>Projetos</small></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><div class="num text-grad">{{ perfil.skills|length }}</div><small>Tecnologias</small></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><div class="num text-grad">100%</div><small>Dedicação</small></div></div>
+        <div class="col-6 col-md-3"><div class="stat"><div class="num text-grad">24h</div><small>Resposta rápida</small></div></div>
+    </div>
+</section>
+
+<!-- SOBRE -->
+<section class="section reveal">
+    <h2 class="section-title">Sobre mim</h2>
+    <p class="section-sub">Quem está por trás do código</p>
+    <div class="glass-card rich">
+        {% if bio %}
+            <div style="white-space: pre-line;">{{ bio['conteudo']|striptags|truncate(420) }}</div>
+            <a href="{{ url_for('bio') }}" class="btn btn-outline-light-2 btn-sm mt-3">Ler mais <i class="fa-solid fa-arrow-right ms-1"></i></a>
+        {% else %}
+            <p class="mb-0 text-muted-2">{% if admin %}Conte sua história em <a href="{{ url_for('edit_bio') }}">Editar BIO</a>.{% else %}Em breve.{% endif %}</p>
+        {% endif %}
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="section reveal">
+    <h2 class="section-title">Habilidades</h2>
+    <p class="section-sub">Ferramentas que uso no dia a dia</p>
+    <div>
+        {% for s in perfil.skills %}<span class="skill">{{ s }}</span>{% endfor %}
+    </div>
+</section>
+
+<!-- PROJETOS EM DESTAQUE -->
+<section class="section reveal">
+    <div class="d-flex justify-content-between align-items-end flex-wrap gap-2">
+        <div>
+            <h2 class="section-title">Projetos em destaque</h2>
+            <p class="section-sub mb-0">Alguns trabalhos recentes</p>
+        </div>
+        <a href="{{ url_for('projetos') }}" class="btn btn-outline-light-2 btn-sm">Ver todos</a>
+    </div>
+    <div class="row g-4 mt-1">
+        {% for p in destaques %}
+        <div class="col-md-6 col-lg-4">
+            <div class="project-card">
+                <div class="project-cover"><i class="fa-solid fa-laptop-code"></i></div>
+                <div class="project-body">
+                    <h5>{{ p['titulo'] }}</h5>
+                    <p>{{ p['descricao']|truncate(110) }}</p>
+                    <div>{% for t in p['tecnologias'].split(',') if t.strip() %}<span class="tag">{{ t.strip() }}</span>{% endfor %}</div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="col-12"><div class="empty">Nenhum projeto ainda.{% if admin %} <a href="{{ url_for('add_projeto') }}">Adicione o primeiro!</a>{% endif %}</div></div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- CONTATO -->
+<section class="section reveal" id="contato">
+    <div class="cta">
+        <h2 class="fw-bold">Vamos trabalhar juntos?</h2>
+        <p class="mb-4">Tem um projeto ou vaga em mente? Me chame, vou adorar conversar.</p>
+        <a href="https://wa.me/{{ perfil.whatsapp | replace('+', '') | replace(' ', '') | replace('-', '') }}?text={{ 'Olá, Gustavo! Vi seu portfólio e gostaria de conversar.' | urlencode }}" target="_blank" rel="noopener" class="btn btn-light"><i class="fa-brands fa-whatsapp me-2"></i>WhatsApp</a>
+        <a href="mailto:{{ perfil.email }}" class="btn btn-outline-light ms-2"><i class="fa-solid fa-paper-plane me-2"></i>Enviar e-mail</a>
+        <a href="{{ perfil.linkedin }}" target="_blank" rel="noopener" class="btn btn-outline-light ms-2"><i class="fa-brands fa-linkedin-in me-2"></i>LinkedIn</a>
+    </div>
+</section>
+
+{% if admin %}
+<div class="text-center mb-3">
+    <a href="{{ url_for('edit_inicio') }}" class="btn btn-admin"><i class="fa-solid fa-pen me-1"></i>Editar mensagem inicial</a>
+</div>
 {% endif %}
-<a href="{{ url_for('edit_inicio') }}" class="btn btn-primary mt-3">Editar Página Inicial</a>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Efeito de digitação
+    const frases = ["{{ perfil.cargo }}", "Criador de soluções web", "Apaixonado por tecnologia"];
+    const el = document.getElementById('typed');
+    let f = 0, c = 0, apagando = false;
+    function digitar() {
+        const txt = frases[f];
+        el.textContent = txt.substring(0, c);
+        if (!apagando && c === txt.length) { apagando = true; return setTimeout(digitar, 1600); }
+        if (apagando && c === 0) { apagando = false; f = (f + 1) % frases.length; }
+        c += apagando ? -1 : 1;
+        setTimeout(digitar, apagando ? 35 : 80);
+    }
+    digitar();
+</script>
 {% endblock %}
